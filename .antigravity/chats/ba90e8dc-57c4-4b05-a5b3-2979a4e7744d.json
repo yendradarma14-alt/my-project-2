@@ -1,0 +1,21 @@
+{
+  "sessionId": "ba90e8dc-57c4-4b05-a5b3-2979a4e7744d",
+  "name": "https://github.com/remotion-dev/remotion install ini",
+  "createdAt": "2026-12-10T23:17:22.620Z",
+  "filename": "ba90e8dc-57c4-4b05-a5b3-2979a4e7744d.json",
+  "geminiStarted": false,
+  "messages": [
+    {
+      "id": "06e446d7-7b8f-4010-a75e-edaf1fe10b95",
+      "role": "user",
+      "content": "https://github.com/remotion-dev/remotion install ini",
+      "status": "pending",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-10T23:17:23.264Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
+}
