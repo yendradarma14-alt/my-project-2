@@ -52,6 +52,18 @@
       "created_at": "2026-12-10T23:25:30.783Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "6d4a765d-2050-41cf-a68c-1800415caeda",
+      "role": "user",
+      "content": "disini knp tidak bisa kirim video kemana saya harus kirim video",
+      "status": "pending",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-10T23:26:59.354Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
