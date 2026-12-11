@@ -448,6 +448,102 @@
       "created_at": "2026-12-11T02:27:15.636Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "e73b6c53-05d1-4a7f-90b0-7d6577c82099",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796955176-1.jpg.\n\nhasil link video tidak bisa di buka. tampilan sebagai berikut",
+      "status": "pending",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-11T02:27:19.190Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "70a21a28-6077-4487-b0f1-890ccdba5dad",
+      "role": "agent",
+      "content": "Google's servers are busy right now, so the agent couldn't answer.\nSend your message again in a moment — or pick another model in the app, which usually goes through straight away.",
+      "status": "completed",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "e73b6c53-05d1-4a7f-90b0-7d6577c82099",
+      "created_at": "2026-12-11T02:27:36.177Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "4a68d4bb-3cae-45fb-859a-eae8b825c89e",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796955176-1.jpg.\n\nhasil link video tidak bisa di buka. tampilan sebagai berikut",
+      "status": "pending",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-11T02:27:36.180Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "cd192253-435a-4ea5-934a-de6277b1661b",
+      "role": "agent",
+      "content": "Google's servers are busy right now, so the agent couldn't answer.\nSend your message again in a moment — or pick another model in the app, which usually goes through straight away.",
+      "status": "completed",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "4a68d4bb-3cae-45fb-859a-eae8b825c89e",
+      "created_at": "2026-12-11T02:27:50.325Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "a1c73867-b76b-4f54-83e9-29492738ca2e",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796955176-1.jpg.\n\nhasil link video tidak bisa di buka. tampilan sebagai berikut",
+      "status": "pending",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-11T02:27:50.332Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "b3eb43e2-a9b6-44cb-b3fb-be1877ba8d0b",
+      "role": "agent",
+      "content": "Google's servers are busy right now, so the agent couldn't answer.\nSend your message again in a moment — or pick another model in the app, which usually goes through straight away.",
+      "status": "completed",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "a1c73867-b76b-4f54-83e9-29492738ca2e",
+      "created_at": "2026-12-11T02:28:04.960Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "c31df7e1-242f-4d33-87ae-2ff22be6173b",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796955176-1.jpg.\n\nhasil link video tidak bisa di buka. tampilan sebagai berikut",
+      "status": "pending",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-11T02:28:11.125Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "06f5939c-4e4d-48c7-b550-e57d51fbbf74",
+      "role": "agent",
+      "content": "Google's servers are busy right now, so the agent couldn't answer.\nSend your message again in a moment — or pick another model in the app, which usually goes through straight away.",
+      "status": "completed",
+      "model": "gemini-4-neon-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "c31df7e1-242f-4d33-87ae-2ff22be6173b",
+      "created_at": "2026-12-11T02:28:24.674Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
