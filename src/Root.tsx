@@ -2,12 +2,33 @@ import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
+import { LexTeenKasusMalang } from "./compositions/LexTeenKasusMalang";
+import {
+  FPS,
+  HEIGHT,
+  TOTAL_DURATION_FRAMES,
+  WIDTH,
+  defaultLexTeenProps,
+  lexTeenSchema,
+} from "./compositions/LexTeenKasusMalang/schema";
 
 // Each <Composition> is an entry in the sidebar!
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Konten">
+        <Composition
+          id="LexTeenKasusMalang"
+          component={LexTeenKasusMalang}
+          durationInFrames={TOTAL_DURATION_FRAMES}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+          schema={lexTeenSchema}
+          defaultProps={defaultLexTeenProps}
+        />
+      </Folder>
       <Folder name="Elements">
         <Composition
           id="Logo"
