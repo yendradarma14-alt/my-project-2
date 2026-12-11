@@ -1670,13 +1670,13 @@ export const SalahPahamOverlay: React.FC<{
             <div
               style={{
                 fontFamily: DISPLAY_FONT,
-                fontSize: 48,
+                fontSize: 46,
                 color: "#FFFFFF",
                 letterSpacing: 1,
                 marginTop: 4,
               }}
             >
-              ½ × ANCAMAN ORANG DEWASA
+              50% ANCAMAN ORANG DEWASA
             </div>
           </div>
           <div
@@ -1689,7 +1689,7 @@ export const SalahPahamOverlay: React.FC<{
               color: "#FFFFFF",
             }}
           >
-            ÷ 2
+            1/2
           </div>
         </div>
       ) : null}
@@ -1940,7 +1940,7 @@ export const SyaratPenahananOverlay: React.FC<{
               }}
             >
               ANCAMAN PIDANA{" "}
-              <span style={{ color: accentGold }}>≥ 7 TAHUN</span>
+              <span style={{ color: accentGold }}>7 TAHUN / LEBIH</span>
             </div>
           </div>
         ) : null}
@@ -1957,11 +1957,15 @@ export const SyaratPenahananOverlay: React.FC<{
               padding: "10px 24px",
               borderRadius: 999,
               letterSpacing: 1,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
               transform: `scale(${0.8 + doneStamp * 0.2})`,
               opacity: doneStamp,
             }}
           >
-            ✓ KEDUA SYARAT TERPENUHI
+            <CheckCircleIcon size={26} color="#FFFFFF" />
+            <span>KEDUA SYARAT TERPENUHI</span>
           </div>
         ) : null}
       </div>
@@ -2351,8 +2355,8 @@ export const ClosingQuotesOverlay: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const quote2 = frame >= sec(3.4);
-  const quote3 = frame >= sec(6.4);
+  const quote2 = frame >= sec(1.8);
+  const quote3 = frame >= sec(4.0);
 
   const topText = quote3
     ? "THE LAW PROTECTS YOUTH"
