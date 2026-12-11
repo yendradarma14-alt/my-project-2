@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LexTeen — Preview Video Kasus SMAN 7 Malang (DRAFT 3)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #b91c1c;
+        --gold: #facc15;
+        --bg: #0b0d12;
+        --card: #151923;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: #f8fafc;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        min-height: 100vh;
+        padding: 20px 16px 48px;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        background: #fff;
+      }
+      .brand h1 {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .brand p {
+        font-size: 13px;
+        color: #94a3b8;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 390px) 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 780px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .stage-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .phone-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background: #000;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .phone-stage video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .overlay-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+      }
+      .badge-corner {
+        position: absolute;
+        top: 6%;
+        right: 4%;
+        width: 13.5%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        background: #fff;
+        overflow: hidden;
+        z-index: 30;
+      }
+      .badge-corner img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .torn-banner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: #0a0a0a;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+        background-size: 20px 20px;
+        padding: 10% 18% 4% 6%;
+        text-align: center;
+        border-bottom: 4px dashed #f5f5f5;
+        z-index: 15;
+      }
+      .torn-banner .top {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(18px, 5vw, 26px);
+        color: #fff;
+        letter-spacing: 0.6px;
+        line-height: 1.08;
+      }
+      .torn-banner .top.gold {
+        color: var(--gold);
+      }
+      .torn-banner .pill {
+        display: inline-block;
+        margin-top: 6px;
+        background: var(--red);
+        color: #fff;
+        font-family: "Anton", sans-serif;
+        font-size: clamp(14px, 3.8vw, 20px);
+        padding: 3px 12px;
+        border-radius: 4px;
+        letter-spacing: 0.6px;
+      }
+      .broll-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        background: #0d0d10;
+        overflow: hidden;
+      }
+      .broll-bg img.cover {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.55;
+      }
+      .broll-center {
+        position: absolute;
+        top: 25%;
+        left: 6%;
+        right: 6%;
+        z-index: 16;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .broll-center img.framed {
+        width: 100%;
+        border-radius: 10px;
+        border: 2px solid #fff;
+      }
+      .sub-scrim {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 28%;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.78) 100%);
+        z-index: 18;
+      }
+      .sub-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        clip-path: inset(71% 0% 4% 0%);
+        mix-blend-mode: screen;
+        z-index: 22;
+      }
+      .outro-white {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 24px;
+        color: #0f172a;
+        text-align: center;
+      }
+      .outro-white img {
+        width: 50%;
+        border-radius: 50%;
+        border: 4px solid var(--gold);
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      button {
+        background: var(--red);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--gold);
+      }
+      .time-label {
+        font-size: 13px;
+        color: #cbd5e1;
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .panel h2 {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--gold);
+      }
+      .chapters {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 8px;
+      }
+      .chapter-btn {
+        background: #0f131c;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 9px 11px;
+        text-align: left;
+        color: #f1f5f9;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .chapter-btn span {
+        display: block;
+        font-size: 11px;
+        color: var(--gold);
+        margin-bottom: 2px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+        gap: 10px;
+      }
+      .gallery a {
+        display: block;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #000;
+        text-decoration: none;
+        color: #cbd5e1;
+        font-size: 11px;
+        text-align: center;
+      }
+      .gallery img {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
+        display: block;
+      }
+      .gallery span {
+        display: block;
+        padding: 5px 4px;
+      }
+      .info-pill {
+        background: rgba(15, 17, 24, 0.9);
+        border-left: 4px solid var(--gold);
+        padding: 8px 12px;
+        border-radius: 8px;
+        width: 100%;
+      }
+      .info-pill .k {
+        font-size: 10px;
+        color: var(--gold);
+        font-weight: 800;
+      }
+      .info-pill .v {
+        font-family: "Anton", sans-serif;
+        font-size: 18px;
+        color: #fff;
+        letter-spacing: 0.5px;
+      }
+      .resolve-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .resolve-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 7px;
+        background: rgba(18, 20, 28, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-family: "Anton", sans-serif;
+        font-size: 14px;
+        opacity: 0.45;
+      }
+      .resolve-row.reached {
+        opacity: 1;
+      }
+      .resolve-row.active {
+        opacity: 1;
+        background: rgba(185, 28, 28, 0.94);
+        border-color: var(--gold);
+      }
+      .resolve-row .ltr {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        background: var(--red);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .resolve-row.active .ltr {
+        background: var(--gold);
+        color: #111;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img src="./public/lexteen-logo.png" alt="LexTeen" />
+          <div>
+            <h1>LexTeen — Kasus SMAN 7 Malang (DRAFT 3)</h1>
+            <p>Format 9:16 Vertikal • Disinkronkan dengan Teks DRAFT 3 &amp; Gaya CONTOH VIDEO KONTEN</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="stage-card">
+          <div class="phone-stage" id="stage">
+            <video id="mainVideo" src="./public/draft-3.mp4" playsinline preload="metadata"></video>
+            <div class="overlay-layer" id="overlay"></div>
+            <video id="subVideo" class="sub-video" src="./public/draft-3.mp4" muted playsinline preload="metadata" style="display: none"></video>
+            <div class="badge-corner" id="cornerBadge">
+              <img src="./public/lexteen-logo.png" alt="LexTeen" />
+            </div>
+          </div>
+
+          <div class="controls">
+            <input type="range" id="seek" min="0" max="179.5" step="0.1" value="0" />
+            <div class="btn-row">
+              <button id="playBtn">▶ Putar Preview</button>
+              <button id="muteBtn" class="secondary">🔊 Suara</button>
+              <span class="time-label" id="timeLabel">0:00 / 2:59</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Loncat ke Bagian (Timeline)</h2>
+          <div class="chapters" id="chapters"></div>
+
+          <h2>Preview Hasil Render Remotion (12 Frame Kunci)</h2>
+          <div class="gallery" id="gallery"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const video = document.getElementById("mainVideo");
+      const subVideo = document.getElementById("subVideo");
+      const overlay = document.getElementById("overlay");
+      const cornerBadge = document.getElementById("cornerBadge");
+      const seek = document.getElementById("seek");
+      const playBtn = document.getElementById("playBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const timeLabel = document.getElementById("timeLabel");
+
+      const CHAPTERS = [
+        { t: 0, label: "0:00 — Hook Pembuka" },
+        { t: 8.5, label: "0:08 — Komentar Netizen" },
+        { t: 25.5, label: "0:25 — Polresta Malang" },
+        { t: 37.5, label: "0:37 — Kronologi Siswi SN" },
+        { t: 51.5, label: "0:51 — Status ABH" },
+        { t: 71.5, label: "1:11 — UU SPPA 11/2012" },
+        { t: 81.0, label: "1:21 — Pasal 80 & 76C" },
+        { t: 98.5, label: "1:38 — 15 Th & Rp 3M" },
+        { t: 116.0, label: "1:56 — Maks 7,5 Tahun" },
+        { t: 126.5, label: "2:06 — Syarat Penahanan" },
+        { t: 148.5, label: "2:28 — Metode RESOLVE" },
+        { t: 175.0, label: "2:55 — Outro LexTeen" },
+      ];
+
+      const PREVIEWS = [
+        ["01-hook.png", "01 Hook"],
+        ["02-komentar.png", "02 Komentar"],
+        ["03-polresta.png", "03 Polresta"],
+        ["04-siswi-kronologi.png", "04 Siswi SN"],
+        ["05-status-abh.png", "05 Status ABH"],
+        ["06-uu-sppa.png", "06 UU SPPA"],
+        ["07-pasal-80.png", "07 Pasal 80"],
+        ["08-hukuman-75-tahun.png", "08 Maks 7,5 Th"],
+        ["09-syarat-penahanan.png", "09 Penahanan"],
+        ["10-metode-resolve.png", "10 RESOLVE"],
+        ["11-closing.png", "11 Closing"],
+        ["12-outro-lexteen.png", "12 Outro"],
+      ];
+
+      const RESOLVE = [
+        ["R", "Recognize Danger", 148.3],
+        ["E", "Exit Immediately", 149.5],
+        ["S", "Stop Peer Pressure", 150.8],
+        ["O", "Open Communication", 152.1],
+        ["L", "Limit Social Media Feuds", 153.3],
+        ["V", "Value Human Life", 154.5],
+        ["E", "Evidence & Report", 156.1],
+      ];
+
+      const chEl = document.getElementById("chapters");
+      CHAPTERS.forEach((c) => {
+        const b = document.createElement("button");
+        b.className = "chapter-btn";
+        const [tm, title] = c.label.split(" — ");
+        b.innerHTML = `<span>${tm}</span>${title}`;
+        b.onclick = () => {
+          video.currentTime = c.t;
+          subVideo.currentTime = c.t;
+          video.play();
+        };
+        chEl.appendChild(b);
+      });
+
+      const galEl = document.getElementById("gallery");
+      PREVIEWS.forEach(([file, title]) => {
+        const a = document.createElement("a");
+        a.href = `./previews/${file}`;
+        a.target = "_blank";
+        a.innerHTML = `<img src="./previews/${file}" alt="${title}" loading="lazy" /><span>${title}</span>`;
+        galEl.appendChild(a);
+      });
+
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+      function renderOverlay(t) {
+        const isBroll =
+          (t >= 24.9 && t < 80.3) ||
+          (t >= 115.4 && t < 125.9) ||
+          (t >= 138.5 && t < 158.4);
+
+        subVideo.style.display = isBroll ? "block" : "none";
+        cornerBadge.style.display = t < 174.6 ? "block" : "none";
+
+        if (t >= 174.6) {
+          overlay.innerHTML = `<div class="outro-white"><img src="./public/lexteen-logo.png" alt="LexTeen" /><div style="font-weight:800;font-size:18px">#lexteen</div><div style="font-size:12px;color:#475569">Learn Your Rights • Understand The Law • Shape The Future</div></div>`;
+          return;
+        }
+        if (t < 8.0) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top">SISWI SMAN 7 MALANG</div><div class="pill">DIKEROYOK 4 REMAJA</div></div>`;
+        } else if (t < 15.0) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top">KOMENTAR NETIZEN</div><div class="pill">MANA YANG BENAR?</div></div>`;
+        } else if (t < 24.9) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top gold">DUA-DUANYA KELIRU!</div><div class="pill">HUKUM PELAKU DI BAWAH UMUR</div></div>`;
+        } else if (t < 37.0) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-crumpled-paper.jpg"/></div><div class="torn-banner"><div class="top">KRONOLOGI KASUS</div><div class="pill">POLRESTA MALANG KOTA</div></div><div class="broll-center"><img class="framed" src="./public/foto-kompolnas.jpg"/><div class="info-pill"><div class="k">KAPOLRESTA MALANG KOTA</div><div class="v">KOMBES POL DANANG SETIYO P. S.</div></div></div><div class="sub-scrim"></div>`;
+        } else if (t < 45.8) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/siswi.jpg" style="filter:grayscale(100%)"/></div><div class="torn-banner"><div class="top">KRONOLOGI KEJADIAN</div><div class="pill">SISWI INISIAL SN</div></div><div class="broll-center" style="top:34%"><div class="info-pill"><div class="k">01 • RABU MALAM</div><div class="v">DIJEMPUT DARI RUMAH</div></div><div class="info-pill" style="border-color:#b91c1c"><div class="k">02 • PENGEROYOKAN</div><div class="v">DIDUGA DIKEROYOK 4 REMAJA PUTRI</div></div></div><div class="sub-scrim"></div>`;
+        } else if (t < 51.0) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-crumpled-paper.jpg"/></div><div class="broll-center" style="top:28%"><div style="font-family:Anton,sans-serif;font-size:28px">MOTIF &amp; PERKEMBANGAN</div><div style="font-family:Anton,sans-serif;font-size:34px;color:#ef4444">SAKIT HATI • 27 NOV</div></div><div class="sub-scrim"></div>`;
+        } else if (t < 60.5) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/foto-kompolnas.jpg" style="filter:grayscale(90%) brightness(0.45)"/></div><div class="broll-center" style="top:24%"><div style="font-family:Anton,sans-serif;font-size:28px">4 REMAJA PUTRI (16–17 TH)</div><div class="info-pill" style="text-align:center;border:2px solid #b91c1c"><div class="k">DITETAPKAN SEBAGAI</div><div class="v" style="font-size:44px;color:#facc15">ABH</div><div style="font-size:12px;font-weight:700">Anak yang Berhadapan dengan Hukum</div></div></div><div class="sub-scrim"></div>`;
+        } else if (t < 71.0) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-crumpled-paper.jpg"/></div><div class="broll-center" style="top:24%"><div style="font-family:Anton,sans-serif;font-size:28px">KENAPA ISTILAHNYA <span style="color:#facc15">ABH?</span></div><div class="info-pill"><div class="k">DI BAWAH 18 TAHUN</div><div class="v">DI MATA HUKUM MASIH DIHITUNG ANAK</div></div></div><div class="sub-scrim"></div>`;
+        } else if (t < 80.3) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-gavel.jpg" style="opacity:0.85"/></div><div class="broll-center" style="top:22%"><div style="font-size:11px;font-weight:800;letter-spacing:1.5px">DASAR HUKUM PROSES ANAK</div><div style="font-family:Anton,sans-serif;font-size:32px;color:#facc15;text-align:center">UU NO. 11 TAHUN 2012</div><div style="font-family:Anton,sans-serif;font-size:22px;text-align:center">SISTEM PERADILAN PIDANA ANAK</div><div style="background:#b91c1c;padding:4px 18px;border-radius:6px;font-family:Anton,sans-serif;font-size:22px">UU SPPA</div></div><div class="sub-scrim"></div>`;
+        } else if (t < 94.0) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top gold">PASAL 80 AYAT (1), (2), (3)</div><div class="pill">JO. PASAL 76C UU PERLINDUNGAN ANAK</div></div>`;
+        } else if (t < 103.5) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top gold">PASAL 80 AYAT (3)</div><div class="pill">MAKS 15 TAHUN &amp; DENDA Rp 3 MILIAR</div></div>`;
+        } else if (t < 115.4) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top">BANYAK YANG SALAH PAHAM!</div><div class="pill">ANAK = 1/2 ANCAMAN DEWASA</div></div>`;
+        } else if (t < 125.9) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-courtroom.jpg" style="opacity:0.85"/></div><div class="torn-banner"><div class="top">ANCAMAN PIDANA ANAK</div><div class="pill">DALAM KASUS INI</div></div><div class="broll-center" style="top:26%"><div class="info-pill" style="text-align:center;border:2px solid #facc15"><div class="k">HUKUMAN PENJARA MAKSIMAL</div><div class="v" style="font-size:40px;color:#facc15">7,5 TAHUN</div></div><div style="background:#b91c1c;padding:6px 16px;border-radius:8px;font-family:Anton,sans-serif;font-size:18px">DIPUTUSKAN OLEH HAKIM</div></div><div class="sub-scrim"></div>`;
+        } else if (t < 138.5) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top gold">SYARAT PENAHANAN ANAK</div><div class="pill">USIA MIN 14 TH &amp; ANCAMAN 7 TH / LEBIH</div></div>`;
+        } else if (t < 148.0) {
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-crumpled-paper.jpg"/></div><div class="broll-center" style="top:24%"><div style="font-family:Anton,sans-serif;font-size:24px">GUNAKAN METODE</div><div style="background:#b91c1c;color:#facc15;font-family:Anton,sans-serif;font-size:40px;padding:4px 22px;border-radius:8px;letter-spacing:3px">RESOLVE</div></div><div class="sub-scrim"></div>`;
+        } else if (t < 158.4) {
+          let activeIdx = -1;
+          RESOLVE.forEach((r, i) => {
+            if (t >= r[2]) activeIdx = i;
+          });
+          const rows = RESOLVE.map(
+            (r, i) =>
+              `<div class="resolve-row ${i === activeIdx ? "active" : i < activeIdx ? "reached" : ""}"><div class="ltr">${r[0]}</div><div>${r[1]}</div></div>`,
+          ).join("");
+          overlay.innerHTML = `<div class="broll-bg"><img class="cover" src="./public/bg-crumpled-paper.jpg"/></div><div class="broll-center" style="top:12%"><div style="font-family:Anton,sans-serif;font-size:24px;align-self:flex-start">METODE <span style="color:#ef4444">RESOLVE</span></div><div class="resolve-list">${rows}</div></div><div class="sub-scrim"></div>`;
+        } else if (t < 168.0) {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top gold">THE LAW PROTECTS YOUTH</div><div class="pill">VIOLENCE IS NOT STRENGTH</div></div>`;
+        } else {
+          overlay.innerHTML = `<div class="torn-banner"><div class="top">ANTAREJA • <span style="color:#facc15">LEXTEEN</span></div><div class="pill">LEARN YOUR RIGHTS</div></div>`;
+        }
+      }
+
+      playBtn.onclick = () => {
+        if (video.paused) {
+          video.play();
+          subVideo.currentTime = video.currentTime;
+          subVideo.play();
+          playBtn.textContent = "⏸ Jeda";
+        } else {
+          video.pause();
+          subVideo.pause();
+          playBtn.textContent = "▶ Putar Preview";
+        }
+      };
+
+      muteBtn.onclick = () => {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? "🔇 Bisu" : "🔊 Suara";
+      };
+
+      seek.oninput = () => {
+        const val = Number(seek.value);
+        video.currentTime = val;
+        subVideo.currentTime = val;
+        renderOverlay(val);
+      };
+
+      video.onplay = () => {
+        playBtn.textContent = "⏸ Jeda";
+        subVideo.currentTime = video.currentTime;
+        subVideo.play().catch(() => {});
+      };
+      video.onpause = () => {
+        playBtn.textContent = "▶ Putar Preview";
+        subVideo.pause();
+      };
+
+      function tick() {
+        const t = video.currentTime || 0;
+        seek.value = t;
+        timeLabel.textContent = `${fmt(t)} / 2:59`;
+        if (!video.paused && Math.abs(subVideo.currentTime - t) > 0.15) {
+          subVideo.currentTime = t;
+        }
+        renderOverlay(t);
+        requestAnimationFrame(tick);
+      }
+      renderOverlay(0);
+      requestAnimationFrame(tick);
+    </script>
+  </body>
+</html>
