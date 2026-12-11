@@ -293,48 +293,49 @@ export const LegalPhotoBackdrop: React.FC<{
 };
 
 /**
- * Preserves the EXACT burned-in white subtitles from DRAFT 3.mov over our
- * full-screen B-roll slides! Because DRAFT 3.mov has pure black (#000) behind
- * the white text on B-roll sections, mixBlendMode="screen" makes the black
- * 100% transparent while keeping the original text razor-sharp and synced!
+ * Soft bottom gradient scrim so white burned-in subtitles always have high
+ * contrast over any B-roll photo or crumpled paper slide.
  */
-export const BurnedSubtitlePreserver: React.FC<{
-  startFromFrame: number;
-}> = ({ startFromFrame }) => {
+export const SubtitleBottomScrim: React.FC = () => (
+  <div
+    style={{
+      position: "absolute",
+      left: 0,
+      right: 0,
+      bottom: 0,
+      height: 520,
+      background:
+        "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.48) 45%, rgba(0,0,0,0.78) 100%)",
+      pointerEvents: "none",
+    }}
+  />
+);
+
+/**
+ * Preserves the EXACT burned-in white subtitles from DRAFT 3.mov over our
+ * full-screen B-roll slides! Must be rendered directly in the root stacking
+ * context WITHOUT zIndex or filter on its container so mixBlendMode="screen"
+ * makes the pure black (#000) background 100% transparent while keeping the
+ * crisp white subtitles floating directly over the gavel, courtroom, and photos.
+ */
+export const BurnedSubtitlePreserver: React.FC = () => {
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", zIndex: 40 }}>
-      {/* Soft dark gradient scrim along lower third so white subtitles pop */}
-      <div
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        mixBlendMode: "screen",
+        clipPath: "inset(71% 0% 4% 0%)",
+      }}
+    >
+      <OffthreadVideo
+        src={staticFile("draft-3.mp4")}
+        muted
         style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: 540,
-          background:
-            "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.68) 42%, rgba(0,0,0,0.92) 100%)",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
         }}
       />
-
-      {/* Screen-blended subtitle crop of draft-3.mp4 */}
-      <AbsoluteFill
-        style={{
-          clipPath: "inset(71% 0% 5% 0%)",
-          mixBlendMode: "screen",
-          filter: "contrast(1.45) brightness(1.12)",
-        }}
-      >
-        <OffthreadVideo
-          src={staticFile("draft-3.mp4")}
-          startFrom={startFromFrame}
-          muted
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
-      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

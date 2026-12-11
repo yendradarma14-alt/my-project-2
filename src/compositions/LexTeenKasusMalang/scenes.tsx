@@ -161,7 +161,13 @@ export const HookOpeningOverlay: React.FC<{
           top: 520,
           left: 56,
           transform: `scale(${stickerLeft}) rotate(-10deg)`,
-          opacity: stickerLeft * 0.92,
+          opacity:
+            stickerLeft *
+            0.92 *
+            interpolate(frame, [sec(3.1), sec(3.5)], [1, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
           filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.7))",
         }}
       >
@@ -593,17 +599,17 @@ export const SiswiTimelineSlide: React.FC<{
   });
 
   const step1 = spring({
-    frame: Math.max(0, frame - 8),
+    frame: Math.max(0, frame - 6),
     fps,
     config: { damping: 15, stiffness: 190 },
   });
   const step2 = spring({
-    frame: Math.max(0, frame - sec(3.4)),
+    frame: Math.max(0, frame - sec(2.4)),
     fps,
     config: { damping: 15, stiffness: 190 },
   });
   const step3 = spring({
-    frame: Math.max(0, frame - sec(6.5)),
+    frame: Math.max(0, frame - sec(4.8)),
     fps,
     config: { damping: 14, stiffness: 200 },
   });
@@ -695,7 +701,7 @@ export const SiswiTimelineSlide: React.FC<{
           </div>
         </div>
 
-        {frame >= sec(3.4) ? (
+        {frame >= sec(2.4) ? (
           <div
             style={{
               backgroundColor: "rgba(255,255,255,0.08)",
@@ -731,7 +737,7 @@ export const SiswiTimelineSlide: React.FC<{
           </div>
         ) : null}
 
-        {frame >= sec(6.5) ? (
+        {frame >= sec(4.8) ? (
           <div
             style={{
               backgroundColor: accentRed,
@@ -1272,17 +1278,17 @@ export const UuSppaSlide: React.FC<{
   const { fps } = useVideoConfig();
 
   const line1 = spring({
-    frame: Math.max(0, frame - sec(2.4)),
+    frame: Math.max(0, frame - sec(1.0)),
     fps,
     config: { damping: 14, stiffness: 185 },
   });
   const line2 = spring({
-    frame: Math.max(0, frame - sec(5.0)),
+    frame: Math.max(0, frame - sec(3.0)),
     fps,
     config: { damping: 14, stiffness: 185 },
   });
   const badge = spring({
-    frame: Math.max(0, frame - sec(7.0)),
+    frame: Math.max(0, frame - sec(5.0)),
     fps,
     config: { damping: 13, stiffness: 200 },
   });
@@ -1327,7 +1333,7 @@ export const UuSppaSlide: React.FC<{
             letterSpacing: 2,
             textShadow: "0 8px 28px rgba(0,0,0,0.95)",
             transform: `scale(${0.86 + line1 * 0.14})`,
-            opacity: frame >= sec(2.4) ? line1 : 0.2,
+            opacity: frame >= sec(1.0) ? line1 : 0.2,
           }}
         >
           UU NO. 11 TAHUN 2012
@@ -1343,13 +1349,13 @@ export const UuSppaSlide: React.FC<{
             letterSpacing: 1.5,
             textShadow: "0 6px 24px rgba(0,0,0,0.95)",
             transform: `translateY(${interpolate(line2, [0, 1], [24, 0])}px)`,
-            opacity: frame >= sec(5.0) ? line2 : 0,
+            opacity: frame >= sec(3.0) ? line2 : 0,
           }}
         >
           SISTEM PERADILAN PIDANA ANAK
         </div>
 
-        {frame >= sec(7.0) ? (
+        {frame >= sec(5.0) ? (
           <div
             style={{
               marginTop: 12,
@@ -1705,13 +1711,13 @@ export const HukumanAnakSlide: React.FC<{
   const { fps } = useVideoConfig();
 
   const mainPop = spring({
-    frame: Math.max(0, frame - sec(2.6)),
+    frame: Math.max(0, frame - sec(1.6)),
     fps,
     config: { damping: 13, stiffness: 190 },
   });
 
   const hakimPop = spring({
-    frame: Math.max(0, frame - sec(6.8)),
+    frame: Math.max(0, frame - sec(5.4)),
     fps,
     config: { damping: 14, stiffness: 185 },
   });
@@ -1755,7 +1761,7 @@ export const HukumanAnakSlide: React.FC<{
             gap: 10,
             boxShadow: "0 24px 60px rgba(0,0,0,0.8)",
             transform: `scale(${0.84 + mainPop * 0.16})`,
-            opacity: frame >= sec(2.6) ? mainPop : 0.18,
+            opacity: frame >= sec(1.6) ? mainPop : 0.18,
           }}
         >
           <div
@@ -1794,7 +1800,7 @@ export const HukumanAnakSlide: React.FC<{
         </div>
 
         {/* Diputuskan oleh hakim */}
-        {frame >= sec(6.8) ? (
+        {frame >= sec(5.4) ? (
           <div
             style={{
               backgroundColor: accentRed,
@@ -2179,13 +2185,13 @@ export const ResolveIntroSlide: React.FC<{
  *     157.3s E — Evidence & Report
  * ========================================================================== */
 const RESOLVE_STEPS = [
-  { letter: "R", title: "Recognize Danger", startSec: 0.2 },
-  { letter: "E", title: "Exit Immediately", startSec: 1.4 },
-  { letter: "S", title: "Stop Peer Pressure", startSec: 2.6 },
-  { letter: "O", title: "Open Communication", startSec: 4.0 },
-  { letter: "L", title: "Limit Social Media Feuds", startSec: 5.4 },
-  { letter: "V", title: "Value Human Life", startSec: 7.0 },
-  { letter: "E", title: "Evidence & Report", startSec: 8.0 },
+  { letter: "R", title: "Recognize Danger", startSec: 0.3 },
+  { letter: "E", title: "Exit Immediately", startSec: 1.5 },
+  { letter: "S", title: "Stop Peer Pressure", startSec: 2.8 },
+  { letter: "O", title: "Open Communication", startSec: 4.1 },
+  { letter: "L", title: "Limit Social Media Feuds", startSec: 5.3 },
+  { letter: "V", title: "Value Human Life", startSec: 6.5 },
+  { letter: "E", title: "Evidence & Report", startSec: 8.1 },
 ] as const;
 
 export const ResolveChecklistSlide: React.FC<{

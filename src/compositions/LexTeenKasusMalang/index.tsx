@@ -12,6 +12,7 @@ import {
   BurnedSubtitlePreserver,
   LexTeenBadge,
   LexTeenOutroCard,
+  SubtitleBottomScrim,
 } from "./components";
 import {
   AbhStatusSlide,
@@ -103,6 +104,11 @@ export const LexTeenKasusMalang: React.FC<LexTeenProps> = ({
 
   const talkingScale = getTalkingHeadScale(frame);
 
+  const isBrollFrame =
+    (frame >= CUTS.broll1Start && frame < CUTS.broll1End) ||
+    (frame >= CUTS.broll2Start && frame < CUTS.broll2End) ||
+    (frame >= CUTS.broll3Start && frame < CUTS.broll3End);
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
       {/* Single continuous master audio track from DRAFT 3 (zero glitch / zero echo) */}
@@ -181,14 +187,6 @@ export const LexTeenKasusMalang: React.FC<LexTeenProps> = ({
         <UuSppaSlide accentRed={accentRed} accentGold={accentGold} />
       </Sequence>
 
-      {/* Original burned-in subtitles preserved crisply over B-Roll Block 1 */}
-      <Sequence
-        from={CUTS.broll1Start}
-        durationInFrames={CUTS.broll1End - CUTS.broll1Start}
-      >
-        <BurnedSubtitlePreserver startFromFrame={CUTS.broll1Start} />
-      </Sequence>
-
       {/* =====================================================================
           TALKING HEAD SEGMENT 2 OVERLAYS (80.3s – 115.4s)
          ===================================================================== */}
@@ -221,13 +219,6 @@ export const LexTeenKasusMalang: React.FC<LexTeenProps> = ({
         <HukumanAnakSlide accentRed={accentRed} accentGold={accentGold} />
       </Sequence>
 
-      <Sequence
-        from={CUTS.broll2Start}
-        durationInFrames={CUTS.broll2End - CUTS.broll2Start}
-      >
-        <BurnedSubtitlePreserver startFromFrame={CUTS.broll2Start} />
-      </Sequence>
-
       {/* =====================================================================
           TALKING HEAD SEGMENT 3 OVERLAYS (125.9s – 138.5s)
           "syarat penahanan anak menurut UU SPPA: min 14 tahun & ancaman >= 7 tahun"
@@ -245,24 +236,25 @@ export const LexTeenKasusMalang: React.FC<LexTeenProps> = ({
          ===================================================================== */}
       <Sequence
         from={CUTS.broll3Start}
-        durationInFrames={sec(149.2) - CUTS.broll3Start}
+        durationInFrames={sec(148.0) - CUTS.broll3Start}
       >
         <ResolveIntroSlide accentRed={accentRed} accentGold={accentGold} />
       </Sequence>
 
       <Sequence
-        from={sec(149.2)}
-        durationInFrames={CUTS.broll3End - sec(149.2)}
+        from={sec(148.0)}
+        durationInFrames={CUTS.broll3End - sec(148.0)}
       >
         <ResolveChecklistSlide accentRed={accentRed} accentGold={accentGold} />
       </Sequence>
 
-      <Sequence
-        from={CUTS.broll3Start}
-        durationInFrames={CUTS.broll3End - CUTS.broll3Start}
-      >
-        <BurnedSubtitlePreserver startFromFrame={CUTS.broll3Start} />
-      </Sequence>
+      {/* Original burned-in subtitles seamlessly screen-blended over ALL B-roll blocks */}
+      {isBrollFrame ? (
+        <>
+          <SubtitleBottomScrim />
+          <BurnedSubtitlePreserver />
+        </>
+      ) : null}
 
       {/* =====================================================================
           TALKING HEAD SEGMENT 4 OVERLAYS (158.4s – 174.6s)
