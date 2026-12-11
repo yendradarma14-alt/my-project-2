@@ -129,7 +129,7 @@ export const LexTeenKasusMalang: React.FC<LexTeenProps> = ({
       {/* =====================================================================
           TALKING HEAD SEGMENT 1 OVERLAYS (0.0s – 24.9s)
          ===================================================================== */}
-      <Sequence from={0} durationInFrames={sec(8.0)}>
+      <Sequence durationInFrames={sec(8.0)}>
         <HookOpeningOverlay
           topTitle={hookTopTitle}
           highlightTitle={hookHighlightTitle}
@@ -290,7 +290,7 @@ export const LexTeenKasusMalang: React.FC<LexTeenProps> = ({
           TOP-RIGHT BRAND WATERMARK BADGE (0.0s – 174.6s)
          ===================================================================== */}
       {showTopRightBadge ? (
-        <Sequence from={0} durationInFrames={CUTS.outroStart}>
+        <Sequence durationInFrames={CUTS.outroStart}>
           <LexTeenBadge accentGold={accentGold} />
         </Sequence>
       ) : null}
