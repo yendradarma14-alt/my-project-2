@@ -12,8 +12,14 @@ import {
 import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadJakarta } from "@remotion/google-fonts/PlusJakartaSans";
 
-const { fontFamily: DISPLAY_FONT } = loadAnton();
-const { fontFamily: BODY_FONT } = loadJakarta();
+const { fontFamily: DISPLAY_FONT } = loadAnton("normal", {
+  weights: ["400"],
+  subsets: ["latin"],
+});
+const { fontFamily: BODY_FONT } = loadJakarta("normal", {
+  weights: ["600", "700", "800"],
+  subsets: ["latin"],
+});
 
 export { DISPLAY_FONT, BODY_FONT };
 
